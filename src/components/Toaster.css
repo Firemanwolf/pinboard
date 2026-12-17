@@ -1,0 +1,132 @@
+.toaster {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: min(400px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 8px 11px 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #f6f3fb;
+  box-shadow: 0 14px 32px -12px rgba(20, 15, 32, 0.55);
+  pointer-events: auto;
+  animation: toast-in 240ms var(--ease-spring);
+}
+
+.toast--error {
+  background: #fff;
+  color: var(--ink);
+  box-shadow:
+    0 14px 32px -12px rgba(20, 15, 32, 0.4),
+    0 0 0 1px var(--danger-line),
+    inset 3px 0 0 var(--danger);
+}
+
+.toast__icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.toast--success .toast__icon {
+  color: #9fd88a;
+}
+
+.toast--neutral .toast__icon {
+  color: #c9bdf5;
+}
+
+.toast--error .toast__icon {
+  color: var(--danger);
+}
+
+.toast__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__title {
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.toast__description {
+  margin-top: 2px;
+  font-size: var(--text-sm);
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+.toast__action {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.toast__action:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.toast--error .toast__action {
+  background: var(--danger);
+  color: #fff;
+}
+
+.toast--error .toast__action:hover {
+  background: #9a231c;
+}
+
+.toast__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.toast__close:hover {
+  opacity: 1;
+  background: rgba(127, 127, 127, 0.18);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+@media (max-width: 640px) {
+  .toaster {
+    left: 16px;
+    right: 16px;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: auto;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,101 @@
+/* Pinboard design tokens: warm dotted canvas, ink text, violet actions,
+   one tinted tray per column. Color always supplements text. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --canvas: #fcf9f1;
+  --canvas-dot: rgba(40, 33, 55, 0.1);
+  --surface: #ffffff;
+  --surface-sunken: #f6f2e8;
+  --surface-hover: #faf7f0;
+
+  /* Ink */
+  --ink: #282137;
+  --ink-2: #5b5470;
+  --ink-3: #686179;
+  --ink-4: #a39dae;
+  --line: #ebe5d8;
+  --line-strong: #dcd3c2;
+
+  /* Brand */
+  --violet: #4930a8;
+  --violet-hover: #3d2791;
+  --violet-press: #33207c;
+  --violet-50: #f1eefb;
+  --violet-100: #e4dff8;
+  --violet-ring: rgba(73, 48, 168, 0.35);
+  --sun: #f2b233;
+  --sun-deep: #d9901a;
+
+  /* Feedback */
+  --danger: #b42d25;
+  --danger-bg: #fdecea;
+  --danger-line: #f4c7c2;
+  --today: #8a4b00;
+  --today-bg: #ffecc9;
+  --soon: #6f5200;
+  --soon-bg: #fff5d6;
+  --success: #2e6b1f;
+  --success-bg: #e6f3dc;
+
+  /* Columns: tray tint + accent (dots, focus rings, drop outlines) */
+  --tray-todo: #f8e2c9;
+  --accent-todo: #c46a1b;
+  --tray-in_progress: #e5defc;
+  --accent-in_progress: #6a4fd0;
+  --tray-in_review: #d8ebfb;
+  --accent-in_review: #2f7dc0;
+  --tray-done: #ddedcc;
+  --accent-done: #4e8a2e;
+
+  /* Type */
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-card: 14.5px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-title: 32px;
+
+  /* Space & shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --page-pad: 24px;
+  --column-gap: 14px;
+  --radius-tray: 16px;
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-sm: 7px;
+  --radius-pill: 999px;
+
+  /* Depth */
+  --shadow-card: 0 1px 2px rgba(40, 33, 55, 0.07), 0 0 0 1px rgba(40, 33, 55, 0.04);
+  --shadow-card-hover: 0 4px 12px -4px rgba(40, 33, 55, 0.16), 0 0 0 1px rgba(40, 33, 55, 0.06);
+  --shadow-lift: 0 18px 36px -12px rgba(40, 33, 55, 0.35), 0 4px 10px rgba(40, 33, 55, 0.1);
+  --shadow-pop: 0 18px 44px -14px rgba(40, 33, 55, 0.32), 0 2px 8px rgba(40, 33, 55, 0.08),
+    0 0 0 1px rgba(40, 33, 55, 0.06);
+  --shadow-button: 0 1px 2px rgba(40, 33, 55, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --page-pad: 16px;
+    --text-title: 26px;
+    --column-gap: 12px;
+  }
+}

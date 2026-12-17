@@ -1,0 +1,153 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.board-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.board {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(272px, 1fr));
+  gap: var(--column-gap);
+  padding: 2px var(--page-pad) var(--page-pad);
+  overflow-x: auto;
+  scroll-padding-inline: var(--page-pad);
+}
+
+/* Small screens: one readable column at a time, with the next one peeking in. */
+@media (max-width: 760px) {
+  .board {
+    display: flex;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .board > .column {
+    flex: 0 0 min(84vw, 340px);
+    scroll-snap-align: start;
+  }
+}
+
+.no-results {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 var(--page-pad) 12px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  flex: none;
+}
+
+.no-results span {
+  flex: 1;
+}
+
+/* Full-board messages (load errors) */
+.board-message {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--page-pad);
+}
+
+.board-message__card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  max-width: 420px;
+  padding: 32px 28px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  text-align: center;
+}
+
+.board-message__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 14px;
+  background: var(--violet-50);
+  color: var(--violet);
+}
+
+.board-message__icon--error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.board-message__title {
+  font-size: var(--text-xl);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+.board-message__text {
+  margin-bottom: 10px;
+  color: var(--ink-2);
+}
+
+/* Loading skeleton */
+.skeleton-column {
+  padding: 14px 10px 10px;
+}
+
+.skeleton-column__head {
+  padding: 0 4px 12px;
+}
+
+.skeleton-column__body {
+  display: grid;
+  gap: 8px;
+}
+
+.skeleton-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px 12px;
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.skeleton-bar {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(40, 33, 55, 0.07) 0%, rgba(40, 33, 55, 0.03) 50%, rgba(40, 33, 55, 0.07) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-bar--title {
+  width: 40%;
+  height: 12px;
+}
+
+.skeleton-bar--short {
+  width: 35%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}

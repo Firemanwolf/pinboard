@@ -1,0 +1,57 @@
+.label-chip {
+  --chip: var(--violet);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--chip) 12%, white);
+  color: color-mix(in srgb, var(--chip) 82%, #1d1729);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.label-chip--sm {
+  height: 20px;
+  padding: 0 7px 0 6px;
+  font-size: 11.5px;
+}
+
+.label-chip--md {
+  height: 26px;
+  padding: 0 9px 0 8px;
+  font-size: var(--text-sm);
+}
+
+.label-chip__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--chip);
+  flex: none;
+}
+
+.label-chip__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.label-chip__remove {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.label-chip__remove:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--chip) 18%, white);
+}
