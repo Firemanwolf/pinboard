@@ -32,12 +32,14 @@ Status key: **Pass** = verified · **Pending** = needs the real Supabase project
 | Phone width: stacked summary, snap-scrolling columns with the next one peeking, always-visible grip + move button, full-screen drawer | Pass |
 | Production build without env vars shows the “Connect Supabase” setup screen | Pass |
 
-## Against the real Supabase project (to do after setup)
+## Against the real Supabase project
 
 | Check | Status |
 | --- | --- |
-| Fresh private window opens a board without any login; reload keeps the same guest and tasks | Pending |
-| Two browser profiles A and B: each sees only its own tasks, team and labels | Pending |
-| Create → move → reload on the production URL | Pending |
-| DevTools “Offline” during a drag → rollback + Retry | Pending |
-| Repository contains no `.env.local`, secret or service-role key | Pending (checked locally before commit) |
+| API script with two anonymous guests (22 checks): B reads none of A’s rows in all 7 tables; B can’t update, delete, `save_task`, comment on, label, assign or forge A’s data; history is read-only; signed-out requests get nothing; test rows cleaned up | Pass |
+| Fresh browser opens a board without any login; reload keeps the same guest and tasks | Pass (local dev server) |
+| Two guests in separate browser storage (`localhost` vs `127.0.0.1`): each sees only its own tasks and team | Pass (local dev server) |
+| Create with inline label + teammate, drag to another column, comment, activity timeline, delete task / teammate / label | Pass (local dev server) |
+| Create → move → reload on the production URL | Pending deployment |
+| DevTools “Offline” during a drag → rollback + Retry | Pending (verified with simulated failures in preview mode) |
+| Repository contains no `.env.local`, secret or service-role key | Pass |

@@ -299,7 +299,9 @@ function LabelPickerPanel({
   onCreate: (input: NamedColor) => Promise<void>
   onDelete: (id: string) => Promise<void>
 }) {
-  const [managing, setManaging] = useState(false)
+  const [manageMode, setManaging] = useState(false)
+  // With nothing left to manage, fall back to the picker so a new label can be created.
+  const managing = manageMode && labels.length > 0
   const [confirmId, setConfirmId] = useState<string | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -347,6 +349,7 @@ function LabelPickerPanel({
                       try {
                         await onDelete(l.id)
                         setConfirmId(null)
+                        if (labels.length <= 1) setManaging(false)
                       } catch (e) {
                         setError(describeError(e, 'Couldn’t delete the label.'))
                       } finally {
