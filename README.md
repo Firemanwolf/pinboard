@@ -2,6 +2,8 @@
 
 A calm, private Kanban board. Open it, add a task, drag it across **To Do → In Progress → In Review → Done**, refresh, and it is still there — no sign-up. Every visitor gets their own anonymous guest account, and Postgres Row Level Security guarantees nobody else can read or change their board.
 
+**Live demo:** https://pinboard-zeta-two.vercel.app
+
 **Stack:** React 19 · TypeScript · Vite · dnd kit · Supabase (Postgres, Auth, RLS) · plain CSS with design tokens · Lucide icons · Vitest + PGlite.
 
 ---

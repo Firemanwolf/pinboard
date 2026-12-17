@@ -40,6 +40,9 @@ Status key: **Pass** = verified · **Pending** = needs the real Supabase project
 | Fresh browser opens a board without any login; reload keeps the same guest and tasks | Pass (local dev server) |
 | Two guests in separate browser storage (`localhost` vs `127.0.0.1`): each sees only its own tasks and team | Pass (local dev server) |
 | Create with inline label + teammate, drag to another column, comment, activity timeline, delete task / teammate / label | Pass (local dev server) |
-| Create → move → reload on the production URL | Pending deployment |
+| Production URL (`pinboard-zeta-two.vercel.app`) opens without any login, auto-creates a guest, no console errors | Pass |
+| Create (High, due tomorrow) → drag to In Progress → reload on the production URL: same guest, task still in In Progress, activity shows Created + Moved | Pass |
+| Second guest on another Vercel origin of the same deployment sees an empty board, not the first guest’s task | Pass |
+| Production bundle is built with the project URL and publishable key and contains no secret key | Pass |
 | DevTools “Offline” during a drag → rollback + Retry | Pending (verified with simulated failures in preview mode) |
 | Repository contains no `.env.local`, secret or service-role key | Pass |
